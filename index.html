@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CosMe AI — Spin Your Fate</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #E8FF47;
+    --accent2: #ff3cac;
+    --bg: #070709;
+    --bg2: #0e0e14;
+    --text: #f0f0f0;
+    --muted: #666;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(7,7,9,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .logo span { color: #fff; }
+  .nav-btn {
+    background: var(--accent); color: #070709;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 14px;
+    padding: 10px 24px; border-radius: 100px;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-btn:hover { opacity: 0.85; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%,
+      rgba(232,255,71,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%,
+      rgba(255,60,172,0.06) 0%, transparent 60%);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,255,71,0.1);
+    border: 1px solid rgba(232,255,71,0.25);
+    color: var(--accent); font-size: 12px; font-weight: 500;
+    padding: 6px 16px; border-radius: 100px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    line-height: 0.92; letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 .line2 { color: var(--accent); display: block; }
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.55);
+    font-weight: 300; max-width: 480px;
+    margin: 0 auto 40px; line-height: 1.6;
+  }
+  .hero-ctas {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--accent); color: #070709;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 16px; padding: 16px 36px;
+    border-radius: 100px; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 40px rgba(232,255,71,0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px rgba(232,255,71,0.4);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+    font-size: 16px; padding: 16px 36px;
+    border-radius: 100px; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); }
+
+  /* ─── WHEEL MOCKUP ─── */
+  .wheel-section {
+    display: flex; justify-content: center;
+    padding: 40px 24px 80px;
+    position: relative;
+  }
+  .phone-mockup {
+    width: 280px; height: 560px;
+    background: var(--bg2);
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px; position: relative; overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(255,255,255,0.05);
+  }
+  .phone-mockup::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 30%,
+      rgba(232,255,71,0.05) 0%, transparent 70%);
+  }
+  .mock-wheel {
+    width: 160px; height: 160px; border-radius: 50%;
+    border: 2px solid rgba(232,255,71,0.4);
+    position: relative;
+    background: conic-gradient(
+      #1a2a0a 0deg, #1a1a2e 60deg,
+      #2a1a0a 120deg, #0a1a2a 180deg,
+      #2a0a1a 240deg, #1a2a0a 300deg, #1a1a2e 360deg
+    );
+    box-shadow: 0 0 30px rgba(232,255,71,0.15);
+  }
+  .mock-wheel::after {
+    content: 'SPIN'; position: absolute;
+    inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+    color: var(--accent); letter-spacing: 0.1em;
+  }
+  .mock-label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .mock-cta {
+    background: var(--accent); color: #070709;
+    font-weight: 600; font-size: 13px;
+    padding: 12px 28px; border-radius: 100px;
+    margin-top: 4px;
+  }
+
+  /* ─── STEPS ─── */
+  .section { padding: 100px 24px; }
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 80px);
+    line-height: 1; margin-bottom: 60px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px; max-width: 900px; margin: 0 auto;
+  }
+  .step {
+    background: var(--bg2);
+    padding: 40px 32px; position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .step:hover { background: #13131c; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px; color: rgba(255,255,255,0.04);
+    position: absolute; top: 16px; right: 20px;
+    line-height: 1;
+  }
+  .step-icon { font-size: 36px; margin-bottom: 20px; }
+  .step h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.04em;
+    margin-bottom: 12px; color: var(--accent);
+  }
+  .step p { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ─── FEATURES ─── */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px; max-width: 960px; margin: 0 auto;
+  }
+  .feat {
+    background: var(--bg2); padding: 40px 32px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .feat:hover { border-left-color: var(--accent); }
+  .feat-icon { font-size: 32px; margin-bottom: 16px; }
+  .feat h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .feat p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; max-width: 860px; margin: 0 auto;
+  }
+  .plan {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 36px 28px;
+    position: relative; transition: transform 0.3s;
+  }
+  .plan:hover { transform: translateY(-4px); }
+  .plan.featured {
+    border-color: rgba(232,255,71,0.4);
+    background: rgba(232,255,71,0.04);
+  }
+  .plan-badge {
+    position: absolute; top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent); color: #070709;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 14px; border-radius: 100px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; line-height: 1;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .plan-price span { font-size: 18px; color: var(--muted); }
+  .plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li {
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .plan-features li::before { content: '✦'; color: var(--accent); font-size: 10px; }
+  .plan-cta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 14px; border-radius: 100px; font-weight: 600;
+    font-size: 15px; transition: all 0.2s;
+  }
+  .plan-cta.solid {
+    background: var(--accent); color: #070709;
+  }
+  .plan-cta.solid:hover { opacity: 0.9; }
+  .plan-cta.outline {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+  }
+  .plan-cta.outline:hover { border-color: rgba(255,255,255,0.5); }
+
+  /* ─── PRIVACY & LEGAL SECTIONS ─── */
+  #privacy, #terms {
+    max-width: 760px; margin: 0 auto;
+    padding: 100px 24px;
+  }
+  #privacy h2, #terms h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; margin-bottom: 40px; color: var(--accent);
+  }
+  #privacy h3, #terms h3 {
+    font-size: 18px; font-weight: 500;
+    margin: 32px 0 12px;
+  }
+  #privacy p, #terms p,
+  #privacy li, #terms li {
+    font-size: 15px; color: rgba(255,255,255,0.55);
+    line-height: 1.8; margin-bottom: 12px;
+  }
+  #privacy ul, #terms ul { padding-left: 20px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 40px;
+    display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; color: var(--accent);
+  }
+  .footer-links {
+    display: flex; gap: 28px; flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--muted); font-size: 13px;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 40px;
+  }
+  .center { text-align: center; }
+
+  /* ─── TRUST BADGES ─── */
+  .trust {
+    display: flex; flex-wrap: wrap; gap: 24px;
+    justify-content: center; padding: 48px 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--muted);
+  }
+  .trust-item span:first-child { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">CosMe<span> AI</span></div>
+  <a href="#pricing" class="nav-btn">Try for Free →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">✦ AI Face Transformation · Instant Results</div>
+  <h1>SPIN<br><span class="line2">YOUR FATE</span></h1>
+  <p class="hero-sub">Spin the wheel. Upload your photo. Watch yourself transform into movie icons, historical figures, and legendary moments. Powered by AI.</p>
+  <div class="hero-ctas">
+    <a href="#" class="btn-primary">🎰 Spin the Wheel</a>
+    <a href="#how-it-works" class="btn-ghost">See How It Works</a>
+  </div>
+</section>
+
+<!-- PHONE MOCKUP -->
+<div class="wheel-section">
+  <div class="phone-mockup">
+    <span class="mock-label">AI Costume Studio</span>
+    <div class="mock-wheel"></div>
+    <span class="mock-label">Spin · Upload · Transform</span>
+    <div class="mock-cta">Transform Me!</div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-item"><span>🔒</span><span>Photos never stored</span></div>
+  <div class="trust-item"><span>⚡</span><span>Results in under 30 seconds</span></div>
+  <div class="trust-item"><span>🌍</span><span>Available in 6 languages</span></div>
+  <div class="trust-item"><span>🎭</span><span>100+ unique scenarios</span></div>
+  <div class="trust-item"><span>🚫</span><span>Never used for AI training</span></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section center" id="how-it-works">
+  <div class="section-label">Simple as 1 · 2 · 3</div>
+  <h2>HOW IT WORKS</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎰</div>
+      <h3>Spin the Wheel</h3>
+      <p>Let fate decide your transformation — spin across 8 themed categories from Hollywood films to historical legends.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📸</div>
+      <h3>Upload Your Photo</h3>
+      <p>Take a selfie or upload a clear photo. Your image is processed securely in memory and never stored on our servers.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">✨</div>
+      <h3>See the Magic</h3>
+      <p>Our AI seamlessly blends your face into the scene. Download and share your transformation with the world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section center">
+  <div class="section-label">Why CosMe AI</div>
+  <h2>BUILT DIFFERENT</h2>
+  <div class="features">
+    <div class="feat">
+      <div class="feat-icon">🎭</div>
+      <h4>Hundreds of Scenarios</h4>
+      <p>From Titanic's bow scene to Victoria's Secret runways, Ancient Egypt to K-pop stages — new scenarios added weekly.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">⚡</div>
+      <h4>Real-Time Processing</h4>
+      <p>Advanced InsightFace AI delivers photorealistic results in seconds, not minutes. No waiting, no disappointment.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔒</div>
+      <h4>Privacy First</h4>
+      <p>Your photos are processed in memory and immediately discarded. We never store, share, or use your images for training.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🌍</div>
+      <h4>Global Experience</h4>
+      <p>Full support for English, 中文, 日本語, 한국어, Español, and 繁體中文. The world's entertainment in your language.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📱</div>
+      <h4>Mobile Optimized</h4>
+      <p>Designed for mobile first. Spin, upload, and share without ever leaving your phone. No app download required.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🎲</div>
+      <h4>Always Surprising</h4>
+      <p>Every spin reveals a different destiny. The wheel keeps it fresh — you never know which iconic scene fate will choose.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section center" id="pricing">
+  <div class="section-label">Simple, Transparent</div>
+  <h2>PRICING</h2>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-name">Credit Pack</div>
+      <div class="plan-price">$0.99<span>/pack</span></div>
+      <div class="plan-desc">30 ad-free transformations · Never expire</div>
+      <ul class="plan-features">
+        <li>30 face transformations</li>
+        <li>Skip all ads</li>
+        <li>Credits never expire</li>
+        <li>Stack multiple packs</li>
+      </ul>
+      <a href="#" class="plan-cta outline">Get Credits</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Weekly Pass</div>
+      <div class="plan-price">$3.99<span>/wk</span></div>
+      <div class="plan-desc">30 ad-free transforms per day · 7 days</div>
+      <ul class="plan-features">
+        <li>30 transformations/day</li>
+        <li>No ads for 7 days</li>
+        <li>All categories unlocked</li>
+        <li>New scenarios each week</li>
+      </ul>
+      <a href="#" class="plan-cta outline">Get Weekly</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">BEST VALUE</div>
+      <div class="plan-name">Monthly Pass</div>
+      <div class="plan-price">$9.90<span>/mo</span></div>
+      <div class="plan-desc">30 ad-free transforms per day · 30 days</div>
+      <ul class="plan-features">
+        <li>30 transformations/day</li>
+        <li>No ads for 30 days</li>
+        <li>⚡ Priority processing</li>
+        <li>Early access to new scenarios</li>
+      </ul>
+      <a href="#" class="plan-cta solid">Get Monthly</a>
+    </div>
+  </div>
+  <p style="margin-top:24px;font-size:13px;color:var(--muted)">Free users can unlock results by watching a short video ad. No credit card required to get started.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy">
+  <h2>PRIVACY POLICY</h2>
+  <p><em>Last updated: May 2026</em></p>
+
+  <h3>1. Information We Collect</h3>
+  <p>CosMe AI ("we," "our," or "us") collects minimal information necessary to provide our face transformation service. When you use CosMe AI, we may collect:</p>
+  <ul>
+    <li>Photos you upload for face transformation (processed in memory only — see Section 3)</li>
+    <li>Anonymous usage data (session duration, feature interactions) to improve the service</li>
+    <li>Payment information processed securely by Stripe — we never see or store your full card details</li>
+    <li>Device type and browser information for compatibility optimization</li>
+  </ul>
+
+  <h3>2. How We Use Your Information</h3>
+  <p>We use collected information solely to provide and improve the CosMe AI service:</p>
+  <ul>
+    <li>To perform AI face transformation on your uploaded photo</li>
+    <li>To process your subscription or credit pack purchase</li>
+    <li>To display your transformation result and enable you to download it</li>
+    <li>To analyze aggregate usage patterns (anonymized) to improve service quality</li>
+  </ul>
+
+  <h3>3. Photo Privacy — Our Core Commitment</h3>
+  <p><strong>Your photos are never stored on our servers.</strong> When you upload a photo, it is processed entirely in temporary server memory, the transformation is generated, and the photo is immediately discarded. We do not store, archive, share, or use your photos to train any AI model. This is a non-negotiable core principle of our service.</p>
+
+  <h3>4. Data Sharing</h3>
+  <p>We do not sell, rent, or share your personal information with third parties, except:</p>
+  <ul>
+    <li>Stripe, Inc. for payment processing (governed by Stripe's Privacy Policy)</li>
+    <li>Hosting infrastructure providers under strict data processing agreements</li>
+    <li>When required by applicable law or legal process</li>
+  </ul>
+
+  <h3>5. Data Retention</h3>
+  <p>Photos are deleted immediately after transformation (typically within 60 seconds of upload). Anonymous usage analytics are retained for up to 12 months. Payment records are retained as required by applicable law.</p>
+
+  <h3>6. Your Rights</h3>
+  <p>Depending on your jurisdiction, you may have rights to access, correct, or delete personal data we hold about you. Contact us at the email below to exercise these rights.</p>
+
+  <h3>7. Children's Privacy</h3>
+  <p>CosMe AI is not directed to children under 18 years of age. We do not knowingly collect personal information from minors. If you believe a minor has provided us with personal information, please contact us immediately.</p>
+
+  <h3>8. Contact Us</h3>
+  <p>For privacy-related questions or requests, contact: <strong>privacy@cosme.ai</strong></p>
+</section>
+
+<div class="divider"></div>
+
+<!-- TERMS OF SERVICE -->
+<section id="terms">
+  <h2>TERMS OF SERVICE</h2>
+  <p><em>Last updated: May 2026</em></p>
+
+  <h3>1. Acceptance of Terms</h3>
+  <p>By accessing or using CosMe AI, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service.</p>
+
+  <h3>2. Service Description</h3>
+  <p>CosMe AI is an AI-powered entertainment service that enables users to digitally place their own face into pre-designed photorealistic scenes and scenarios. The service is intended for personal entertainment and social sharing purposes.</p>
+
+  <h3>3. Age Requirement</h3>
+  <p>You must be at least 18 years of age to use CosMe AI. By using our service, you represent and warrant that you are 18 or older. Users under 18 are not permitted to use this service.</p>
+
+  <h3>4. Acceptable Use</h3>
+  <p>You agree to use CosMe AI only for lawful, personal entertainment purposes. You must not:</p>
+  <ul>
+    <li>Upload photos of other people without their explicit consent</li>
+    <li>Use the service to create defamatory, harassing, or harmful content</li>
+    <li>Attempt to circumvent our systems, security measures, or payment requirements</li>
+    <li>Use the service for any commercial purpose without our written permission</li>
+    <li>Upload illegal content or content that violates any applicable law</li>
+  </ul>
+
+  <h3>5. Payments and Subscriptions</h3>
+  <p>Payments are processed securely through Stripe. Credit packs do not expire. Weekly and Monthly subscriptions automatically renew until cancelled. You may cancel your subscription at any time through your account settings. Refunds are available within 7 days of purchase if no transformations have been used.</p>
+
+  <h3>6. Intellectual Property</h3>
+  <p>The base scene images, software, and service design are owned by CosMe AI and its licensors. When you upload a photo, you retain ownership of your photo. The resulting transformation image is yours to download and share for personal, non-commercial use.</p>
+
+  <h3>7. Disclaimer of Warranties</h3>
+  <p>CosMe AI is provided "as is" without warranties of any kind. We do not guarantee that the service will be uninterrupted, error-free, or that results will meet your specific expectations.</p>
+
+  <h3>8. Limitation of Liability</h3>
+  <p>To the maximum extent permitted by law, CosMe AI shall not be liable for any indirect, incidental, or consequential damages arising from your use of the service.</p>
+
+  <h3>9. Contact</h3>
+  <p>For questions about these Terms, contact: <strong>legal@cosme.ai</strong></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CosMe AI</div>
+  <div class="footer-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms of Service</a>
+    <a href="mailto:support@cosme.ai">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 CosMe AI. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
